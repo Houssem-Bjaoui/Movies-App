@@ -136,7 +136,7 @@ private userService = inject(UserService);
 }
   
 
-async checkForm(): Promise<void> {
+ async checkForm(): Promise<void> {
   // nchekiw form
   const error = this.validateForm();
 
@@ -152,25 +152,46 @@ async checkForm(): Promise<void> {
       this.password
     );
 
-    // nsajlou profil jdid f firestore
-    await this.userService.createUserProfile({
-      uid: credential.user.uid,
-      firstName: this.firstName.trim(),
-      lastName: this.lastName.trim(),
-      age: this.age!,
-    });
+    try {
+      // nsajlou profil jdid f firestore
+      await this.userService.createUserProfile({
+        uid: credential.user.uid,
+        firstName: this.firstName.trim(),
+        lastName: this.lastName.trim(),
+        age: this.age!,
+      });
+    } catch {
+      // si la creation du profil echoue, on supprime le compte firebase
+      try {
+        await this.authService.deleteAccount(credential.user);
+
+        await this.showToast(
+          'Profile creation failed. Your account has been removed. Please try again.',
+          'danger'
+        );
+      } catch {
+        // si la suppression du compte échoue
+        await this.authService.logout();
+
+        await this.showToast(
+          'Profile creation and account cleanup failed. Please contact support.',
+          'danger'
+        );
+      }
+
+      return;
+    }
 
     // on affiche message de success
     await this.showToast('Account created successfully!', 'success');
 
-    // nemchiw l home page
+    // nemchiw l home 
     await this.router.navigateByUrl('/home');
 
   } catch (error) {
-    // njibou l'error code mel error object w nbadlouh b message
+
     const errorCode = (error as { code?: string }).code;
 
-    // si le error est de Firebase Authentication
     if (errorCode?.startsWith('auth/')) {
       await this.showToast(
         this.authService.getAuthErrorMessage(errorCode),
@@ -184,7 +205,6 @@ async checkForm(): Promise<void> {
     }
   }
 }
- 
 
   ngOnInit() {}
 }

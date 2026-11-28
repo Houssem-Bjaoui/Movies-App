@@ -6,7 +6,8 @@ import {
     signOut,
     UserCredential,
     onAuthStateChanged,
-    User
+    User,
+    deleteUser,
 } from 'firebase/auth';
 import {auth} from './firebase';
 
@@ -47,6 +48,11 @@ export class AuthService {
     async logout(): Promise<void> {
         return await signOut(auth);
     }
+
+    // SUPPRIME USER MEL FIREBASE AUTHENTICATION
+async deleteAccount(user: User): Promise<void> {
+    await deleteUser(user);
+}
 
     //njibou utilisateur connecté
     getCurrentUser() {
