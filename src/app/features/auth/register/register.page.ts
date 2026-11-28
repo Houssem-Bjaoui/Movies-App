@@ -1,7 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
+import { UserService } from '../../../core/services/user.service';
+
 import {
   IonContent,
   IonHeader,
@@ -51,8 +54,13 @@ import {
 ],
 })
 export class RegisterPage implements OnInit {
-  
+private router = inject(Router);
 private toastController = inject(ToastController);
+private authService = inject(AuthService);
+private userService = inject(UserService);
+
+
+
   firstName ='';
   lastName ='';
   age: number | null = null;
@@ -99,6 +107,11 @@ private toastController = inject(ToastController);
       return 'Passwords do not match.';
     }
 
+   
+  if (this.password.length < 8) {
+    return 'Password must contain at least 8 characters.';
+}
+
     return null; // Form is valid
   }
 
@@ -124,17 +137,52 @@ private toastController = inject(ToastController);
   
 
 async checkForm(): Promise<void> {
-  // verificcation du formulaire
+  // nchekiw form
   const error = this.validateForm();
 
-  // si fema erreur on affiche toast
   if (error) {
     await this.showToast(error, 'danger');
     return;
   }
 
- 
-  await this.showToast('Form is valid!', 'success');
+  try {
+    // na3mlou compte jdid f firebase
+    const credential = await this.authService.register(
+      this.email.trim(),
+      this.password
+    );
+
+    // nsajlou profil jdid f firestore
+    await this.userService.createUserProfile({
+      uid: credential.user.uid,
+      firstName: this.firstName.trim(),
+      lastName: this.lastName.trim(),
+      age: this.age!,
+    });
+
+    // on affiche message de success
+    await this.showToast('Account created successfully!', 'success');
+
+    // nemchiw l home page
+    await this.router.navigateByUrl('/home');
+
+  } catch (error) {
+    // njibou l'error code mel error object w nbadlouh b message
+    const errorCode = (error as { code?: string }).code;
+
+    // si le error est de Firebase Authentication
+    if (errorCode?.startsWith('auth/')) {
+      await this.showToast(
+        this.authService.getAuthErrorMessage(errorCode),
+        'danger'
+      );
+    } else {
+      await this.showToast(
+        'Unable to create your account. Please try again.',
+        'danger'
+      );
+    }
+  }
 }
  
 
