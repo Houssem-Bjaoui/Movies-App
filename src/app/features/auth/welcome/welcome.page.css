@@ -1,0 +1,179 @@
+/* Variables du thème (mba3d nنقلوها lel global.css bech kol el pages yesta3mlou nafs el couleurs) */
+:host {
+  --mv-bg: #0b0b14;
+  --mv-text: #f5f5fa;
+  --mv-text-muted: #b4b4c7;
+  --mv-accent: #ff3d5a;
+  --mv-accent-2: #ffb547;
+  --mv-radius: 16px;
+}
+
+/* El fond mta3 el page */
+.welcome-content {
+  --background: var(--mv-bg);
+  color: var(--mv-text);
+}
+
+/* Conteneur principal : colonne w yaakhedh kol el hauteur */
+.welcome {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 0 24px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 61, 90, 0.22), transparent 45%),
+    radial-gradient(circle at 90% 30%, rgba(255, 181, 71, 0.12), transparent 40%),
+    var(--mv-bg);
+}
+
+/* ---------- Mosaïque d'affiches ---------- */
+.posters {
+  position: absolute;
+  top: -6%;
+  left: -12%;
+  right: -12%;
+  height: 62%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.poster-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Colonne el west tنزل chwaya bech ykoun fama dynamisme */
+.poster-col:nth-child(2) {
+  margin-top: 36px;
+}
+
+.poster {
+  aspect-ratio: 2 / 3;
+  border-radius: var(--mv-radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Affiches fictives 3al forme dégradés (aucune image externe) */
+.p1 { background: linear-gradient(160deg, #ff3d5a, #5b1034); }
+.p2 { background: linear-gradient(160deg, #3d5afe, #14174d); }
+.p3 { background: linear-gradient(160deg, #ffb547, #7a3b0c); }
+.p4 { background: linear-gradient(160deg, #00c9a7, #07323a); }
+.p5 { background: linear-gradient(160deg, #b44cff, #2a0e4d); }
+.p6 { background: linear-gradient(160deg, #ff7a45, #5a1a1a); }
+.p7 { background: linear-gradient(160deg, #4cc9f0, #0f2a4a); }
+.p8 { background: linear-gradient(160deg, #ff4d8d, #3a0f2e); }
+.p9 { background: linear-gradient(160deg, #9ae65c, #123524); }
+
+/* Dégradé li yخبّي el affiches men louta w yخلي el texte lisible */
+.fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 11, 20, 0) 15%,
+    rgba(11, 11, 20, 0.85) 48%,
+    var(--mv-bg) 68%
+  );
+  pointer-events: none;
+}
+
+/* ---------- Contenu ---------- */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding-top: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--mv-accent), var(--mv-accent-2));
+  box-shadow: 0 6px 20px rgba(255, 61, 90, 0.45);
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.accent {
+  color: var(--mv-accent);
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: clamp(1.8rem, 7.5vw, 2.4rem);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--mv-text-muted);
+}
+
+/* ---------- Boutons ---------- */
+.actions {
+  position: relative;
+  z-index: 1;
+}
+
+ion-button {
+  --border-radius: 999px;
+  min-height: 52px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: none;
+  margin: 0 0 12px;
+}
+
+.btn-primary {
+  --background: linear-gradient(135deg, var(--mv-accent), #ff6a3d);
+  --color: #fff;
+  --box-shadow: 0 8px 24px rgba(255, 61, 90, 0.4);
+}
+
+.btn-secondary {
+  --color: var(--mv-text);
+  --border-color: rgba(255, 255, 255, 0.35);
+  --border-width: 1.5px;
+  --background: rgba(255, 255, 255, 0.04);
+}
+
+/* Focus visible lel clavier / accessibilité */
+ion-button:focus-visible {
+  outline: 3px solid var(--mv-accent-2);
+  outline-offset: 2px;
+}
+
+/* Tablettes / grands écrans : nخلّيو el contenu centré w maحدود */
+@media (min-width: 768px) {
+  .welcome {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,57 @@
+<ion-content [fullscreen]="true" class="welcome-content">
+  <main class="welcome">
+
+    <!-- Mosaïque décorative des affiches (ma yetqrach fel screen reader) -->
+    <div class="posters" aria-hidden="true">
+      <div class="poster-col">
+        <div class="poster p1"></div>
+        <div class="poster p2"></div>
+        <div class="poster p3"></div>
+      </div>
+      <div class="poster-col">
+        <div class="poster p4"></div>
+        <div class="poster p5"></div>
+        <div class="poster p6"></div>
+      </div>
+      <div class="poster-col">
+        <div class="poster p7"></div>
+        <div class="poster p8"></div>
+        <div class="poster p9"></div>
+      </div>
+    </div>
+
+    <!-- Dégradé bech yethabb el affiches fel louta -->
+    <div class="fade" aria-hidden="true"></div>
+
+    <!-- Contenu principal -->
+    <section class="hero">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <ion-icon name="film"></ion-icon>
+        </span>
+        <span class="brand-name">Movies<span class="accent">App</span></span>
+      </div>
+
+      <h1 class="title">Your next favorite movie starts here</h1>
+      <p class="subtitle">
+        Explore thousands of films, build your favorites list, rate what you
+        watch and meet people who share your taste.
+      </p>
+
+    
+    </section>
+
+    <!-- Boutons d'action -->
+    <section class="actions">
+      <ion-button expand="block" shape="round" size="large" class="btn-primary" routerLink="/login"  >
+        Login
+      </ion-button>
+      <ion-button expand="block" shape="round" size="large" fill="outline" class="btn-secondary"
+      routerLink="/register">
+        Sign Up
+      </ion-button>
+      
+    </section>
+
+  </main>
+</ion-content>

@@ -16,5 +16,5 @@ export const authGuard: CanActivateFn = async () => {
   }
 
   // kn mahouch connecté, on le redirige vers la page d'accueil
-  return router.createUrlTree(['/home']);
+  return router.createUrlTree(['/welcome']);
 };

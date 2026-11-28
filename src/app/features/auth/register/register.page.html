@@ -1,0 +1,147 @@
+<!-- Header transparent m3a bouton retour -->
+<ion-header class="ion-no-border">
+  <ion-toolbar class="register-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/welcome" text="" aria-label="Go back"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="register-content">
+  <main class="register">
+
+    <!-- En-tête : titre w sous-titre -->
+    <section class="intro">
+      <h1 class="title">Create your account</h1>
+      <p class="subtitle">Join Movies-App and start building your cinema world.</p>
+    </section>
+
+    <!-- Photo de profil (visuelle barka) -->
+    <section class="photo" aria-label="Profile photo">
+      <div class="avatar-wrap">
+        <ion-avatar class="avatar">
+          <div class="avatar-placeholder" aria-hidden="true">
+            <ion-icon name="person"></ion-icon>
+          </div>
+        </ion-avatar>
+        <ion-button class="camera-btn" shape="round" size="small" aria-label="Add profile photo">
+          <ion-icon slot="icon-only" name="camera"></ion-icon>
+        </ion-button>
+      </div>
+      <p class="photo-hint">Add a profile photo (optional)</p>
+    </section>
+
+    <!-- Carte du formulaire -->
+   <section class="card" aria-label="Registration form">
+
+  <!-- Prénom + Nom fi nafs el ligne -->
+  <div class="row">
+    <ion-input
+      class="field"
+      type="text"
+      label="First name"
+      label-placement="floating"
+      fill="outline"
+      placeholder="John"
+      autocomplete="given-name"
+      [(ngModel)]="firstName"
+      name="firstName"
+    ></ion-input>
+
+    <ion-input
+      class="field"
+      type="text"
+      label="Last name"
+      label-placement="floating"
+      fill="outline"
+      placeholder="Doe"
+      autocomplete="family-name"
+      [(ngModel)]="lastName"
+      name="lastName"
+    ></ion-input>
+  </div>
+
+  <ion-input
+    class="field"
+    type="number"
+    label="Age"
+    label-placement="floating"
+    fill="outline"
+    placeholder="e.g. 24"
+    inputmode="numeric"
+    min="13"
+    max="120"
+    [(ngModel)]="age"
+    name="age"
+  >
+    <ion-icon slot="start" name="calendar-outline" aria-hidden="true"></ion-icon>
+  </ion-input>
+
+  <ion-input
+    class="field"
+    type="email"
+    label="Email"
+    label-placement="floating"
+    fill="outline"
+    placeholder="name@example.com"
+    autocomplete="email"
+    inputmode="email"
+    [(ngModel)]="email"
+    name="email"
+  >
+    <ion-icon slot="start" name="mail-outline" aria-hidden="true"></ion-icon>
+  </ion-input>
+
+  <ion-input
+    class="field"
+    type="password"
+    label="Password"
+    label-placement="floating"
+    fill="outline"
+    placeholder="At least 8 characters"
+    autocomplete="new-password"
+    [(ngModel)]="password"
+    name="password"
+  >
+    <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true"></ion-icon>
+    <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+  </ion-input>
+
+  <ion-input
+    class="field"
+    type="password"
+    label="Confirm password"
+    label-placement="floating"
+    fill="outline"
+    placeholder="Repeat your password"
+    autocomplete="new-password"
+    [(ngModel)]="confirmPassword"
+    name="confirmPassword"
+  >
+    <ion-icon slot="start" name="shield-checkmark-outline" aria-hidden="true"></ion-icon>
+    <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+  </ion-input>
+
+
+  
+ <ion-button
+  expand="block"
+  shape="round"
+  size="large"
+  class="btn-primary"
+  (click)="checkForm()"
+>
+  Create Account
+  <ion-icon slot="end" name="person-add-outline" aria-hidden="true"></ion-icon>
+</ion-button>
+
+</section>
+
+    <!-- Lien vers Login -->
+    <p class="switch">
+      Already have an account?
+      <ion-button fill="clear" size="small" class="link-btn strong" routerLink="/login">Login</ion-button>
+    </p>
+
+  </main>
+</ion-content>
