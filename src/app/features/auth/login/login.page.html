@@ -1,4 +1,3 @@
-<!-- Header chfef : bech yodhhar ken el bouton retour -->
 <ion-header class="ion-no-border">
   <ion-toolbar class="login-toolbar">
     <ion-buttons slot="start">
@@ -10,7 +9,6 @@
 <ion-content [fullscreen]="true" class="login-content">
   <main class="login">
 
-    <!-- En-tête : logo + titre -->
     <section class="intro">
       <span class="logo" aria-hidden="true">
         <ion-icon name="film"></ion-icon>
@@ -19,7 +17,6 @@
       <p class="subtitle">Log in to continue your movie journey.</p>
     </section>
 
-    <!-- Carte du formulaire (effet verre) -->
     <section class="card" aria-label="Login form">
 
       <ion-input
@@ -31,6 +28,9 @@
         placeholder="name@example.com"
         autocomplete="email"
         inputmode="email"
+        [(ngModel)]="email"
+        name="email"
+        required
       >
         <ion-icon slot="start" name="mail-outline" aria-hidden="true"></ion-icon>
       </ion-input>
@@ -43,29 +43,42 @@
         fill="outline"
         placeholder="Enter your password"
         autocomplete="current-password"
+        [(ngModel)]="password"
+        name="password"
+        required
       >
         <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true"></ion-icon>
         <ion-input-password-toggle slot="end"></ion-input-password-toggle>
       </ion-input>
 
+      @if (errorMessage) {
+        <p class="error-message" role="alert">{{ errorMessage }}</p>
+      }
+
       <div class="forgot">
-        <ion-button fill="clear" size="small" class="link-btn">
+        <ion-button fill="clear" size="small" class="link-btn" disabled>
           Forgot password?
         </ion-button>
       </div>
 
-      <ion-button expand="block" shape="round" size="large" class="btn-primary">
-        Login
+      <ion-button
+        expand="block"
+        shape="round"
+        size="large"
+        class="btn-primary"
+        (click)="login()"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Logging in...' : 'Login' }}
         <ion-icon slot="end" name="log-in-outline" aria-hidden="true"></ion-icon>
       </ion-button>
 
     </section>
 
-    <!-- Lien vers l'inscription -->
     <p class="switch">
       Don't have an account?
       <ion-button fill="clear" size="small" class="link-btn strong"
-      routerLink="/register">
+        routerLink="/register">
         Sign Up
       </ion-button>
     </p>

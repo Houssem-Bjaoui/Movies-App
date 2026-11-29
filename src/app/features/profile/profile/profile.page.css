@@ -1,0 +1,238 @@
+/* Nafs el couleurs mta3 el pages el o5ra (mba3d nنقلوها lel global.css) */
+:host {
+  --mv-bg: #0b0b14;
+  --mv-surface: #161625;
+  --mv-text: #f5f5fa;
+  --mv-text-muted: #b4b4c7;
+  --mv-accent: #ff3d5a;
+  --mv-accent-2: #ffb547;
+  --mv-danger: #ff6b81;
+}
+
+/* Header transparent */
+.profile-toolbar {
+  --background: transparent;
+  --color: var(--mv-text);
+  --border-width: 0;
+}
+
+ion-title {
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+/* Fond : kahla m3a lamsat ahmar w dhahbi */
+.profile-content {
+  --background: transparent;
+  color: var(--mv-text);
+  background:
+    radial-gradient(circle at 50% -5%, rgba(255, 61, 90, 0.3), transparent 50%),
+    radial-gradient(circle at 95% 35%, rgba(255, 181, 71, 0.1), transparent 40%),
+    var(--mv-bg);
+}
+
+.profile {
+  min-height: 100%;
+  padding: 8px 24px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+/* ---------- Héro ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* ---------- Photo de profil ---------- */
+.photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 104px;
+  height: 104px;
+}
+
+/* Cercle bordure dégradée (ahmar -> dhahbi) */
+.avatar {
+  width: 104px;
+  height: 104px;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--mv-accent), var(--mv-accent-2));
+  box-shadow: 0 10px 28px rgba(255, 61, 90, 0.4);
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  color: var(--mv-text-muted);
+  background: var(--mv-surface);
+}
+
+/* Bouton camera sghir fel rokn */
+.camera-btn {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  --background: linear-gradient(135deg, var(--mv-accent), #ff6a3d);
+  --color: #fff;
+  --border-radius: 50%;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.photo-hint {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  color: var(--mv-text-muted);
+}
+.name {
+  margin: 18px 0 4px;
+  font-size: clamp(1.6rem, 7vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.role {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--mv-accent-2);
+}
+
+/* ---------- Carte infos ---------- */
+.card {
+  padding: 20px 16px 8px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.card-title {
+  margin: 0 0 8px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--mv-text-muted);
+}
+
+.info-list {
+  background: transparent;
+  padding: 0;
+}
+
+.info-item {
+  --background: transparent;
+  --color: var(--mv-text);
+  --padding-start: 8px;
+  --inner-padding-end: 8px;
+  --min-height: 68px;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Séparateur sghir bin el items (ma ysir 7ata ba3d el a5ir) */
+.info-item:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Icone dakhel carré dégradé */
+.icon-box {
+  width: 42px;
+  height: 42px;
+  margin-inline-end: 14px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: var(--mv-accent-2);
+  background: rgba(255, 181, 71, 0.12);
+  border: 1px solid rgba(255, 181, 71, 0.25);
+}
+
+.label {
+  margin: 0 0 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mv-text-muted);
+}
+
+.value {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--mv-text);
+  /* Bech el email twil ma yخرجش men el carte */
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* ---------- Boutons ---------- */
+.actions {
+  margin-top: 24px;
+}
+
+.actions ion-button {
+  --border-radius: 999px;
+  min-height: 54px;
+  margin: 0 0 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: none;
+}
+
+.btn-primary {
+  --background: linear-gradient(135deg, var(--mv-accent), #ff6a3d);
+  --color: #fff;
+  --box-shadow: 0 8px 24px rgba(255, 61, 90, 0.4);
+}
+
+/* Logout : contour rouge doux bech yبان différent men el bouton principal */
+.btn-logout {
+  --color: var(--mv-danger);
+  --border-color: rgba(255, 107, 129, 0.55);
+  --border-width: 1.5px;
+  --background: rgba(255, 107, 129, 0.06);
+}
+
+/* Focus visible lel clavier / accessibilité */
+ion-button:focus-visible {
+  outline: 3px solid var(--mv-accent-2);
+  outline-offset: 2px;
+}
+
+/* Tablettes / grands écrans : contenu centré */
+@media (min-width: 768px) {
+  .profile {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+

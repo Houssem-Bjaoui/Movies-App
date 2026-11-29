@@ -1,9 +1,9 @@
 
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import {
   IonContent,
@@ -15,6 +15,7 @@ import {
   IonIcon,
   IonInput,
   IonInputPasswordToggle,
+  ToastController
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { film, mailOutline, lockClosedOutline, logInOutline } from 'ionicons/icons';
@@ -25,21 +26,25 @@ import { film, mailOutline, lockClosedOutline, logInOutline } from 'ionicons/ico
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.css'],
 imports: [
-    IonContent,
-    IonHeader,
-    IonToolbar,
-    IonButtons,
-    IonBackButton,
-    IonButton,
-    IonIcon,
-    IonInput,
-    IonInputPasswordToggle,
-  ],
+  CommonModule,
+  FormsModule,
+  RouterLink,
+  IonContent,
+  IonHeader,
+  IonToolbar,
+  IonButtons,
+  IonBackButton,
+  IonButton,
+  IonIcon,
+  IonInput,
+  IonInputPasswordToggle
+],
 })
 export class LoginPage implements OnInit {
 
-  private authService = Inject(AuthService);
-  private router = Inject(Router);
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private toastController = inject(ToastController);
 
   email: string = '';
   password: string = '';
@@ -54,26 +59,74 @@ export class LoginPage implements OnInit {
   ngOnInit() {}
 
   // Houni naamlou login lel utilisateur b email w password
-  async login(){
-    this.isLoading = true;
-    this.errorMessage = '';
-
-    try {
-      await this.authService.login(
-        this.email.trim(),
-        this.password
-      );
-
-    // apres login, on redirige user vers la page d'accueil
-      await this.router.navigate(['/home']);
-    } catch (error) {
-      // Houni njibou l'error code mel error object w nbadlouh b message
-      const errorCode = (error as { code?: string }).code ?? '';
-      this.errorMessage = this.authService.getAuthErrorMessage(errorCode);
-
-    } finally {
-      this.isLoading = false;
-    }
+async login(): Promise<void> {
+  // nthabtou edha les champs ferghin
+  if (!this.email.trim() || !this.password.trim()) {
+    await this.showToast(
+      'Please enter your email and password.',
+      'danger'
+    );
+    return;
   }
 
+  // valider format d'email
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email.trim())) {
+    await this.showToast(
+      'Please enter a valid email address.',
+      'danger'
+    );
+    return;
+  }
+
+  this.isLoading = true;
+
+  try {
+    await this.authService.login(
+      this.email.trim(),
+      this.password
+    );
+
+    await this.showToast(
+      'Login successful!',
+      'success'
+    );
+
+    // redirect vers home page
+    await this.router.navigate(['/home']);
+
+  } catch (error) {
+    // njibou l'error code
+    const errorCode = (error as { code?: string }).code ?? '';
+
+    await this.showToast(
+      this.authService.getAuthErrorMessage(errorCode),
+      'danger'
+    );
+
+  } finally {
+    this.isLoading = false;
+  }
+}
+
+
+  
+async showToast(
+  message: string,
+  color: 'success' | 'danger'
+): Promise<void> {
+  const toast = await this.toastController.create({
+    message,
+    duration: 3000,
+    position: 'bottom',
+    color,
+    buttons: [
+      {
+        text: 'OK',
+        role: 'cancel'
+      }
+    ]
+  });
+
+  await toast.present();
+}
 }

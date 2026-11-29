@@ -1,0 +1,104 @@
+
+<!-- Header m3a titre -->
+<ion-header class="ion-no-border">
+  <ion-toolbar class="profile-toolbar">
+    <ion-title>My Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile-content">
+  <main class="profile">
+
+    @if (isLoading) {
+      <p class="loading">Loading profile...</p>
+    } @else if (userProfile) {
+
+    
+<!-- Section avatar w esm el user -->
+<section class="hero">
+  <div class="avatar-wrap">
+    <ion-avatar class="avatar">
+
+      @if (profilePhoto) {
+        <img [src]="profilePhoto" alt="Profile picture" />
+      } @else {
+        <div class="avatar-placeholder" aria-hidden="true">
+          <ion-icon name="person"></ion-icon>
+        </div>
+      }
+
+    </ion-avatar>
+
+    <ion-button
+      class="camera-btn"
+      shape="round"
+      size="small"
+      aria-label="Add profile photo"
+      (click)="showPhotoOptions()"
+    >
+      <ion-icon slot="icon-only" name="camera"></ion-icon>
+    </ion-button>
+  </div>
+
+  <h1 class="name">
+    {{ userProfile.firstName }} {{ userProfile.lastName }}
+  </h1>
+
+  <p class="role">Movie Lover</p>
+</section>
+
+
+     
+      <section class="card" aria-label="Personal information">
+
+        <h2 class="card-title">Personal Information</h2>
+
+        <ion-list lines="none" class="info-list">
+
+          <ion-item class="info-item">
+            <ion-label>
+              <p class="label">Full name</p>
+              <h3 class="value">
+                {{ userProfile.firstName }} {{ userProfile.lastName }}
+              </h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item class="info-item">
+            <ion-label>
+              <p class="label">Email</p>
+              <h3 class="value">{{ userEmail }}</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item class="info-item">
+            <ion-label>
+              <p class="label">Age</p>
+              <h3 class="value">{{ userProfile.age }} years old</h3>
+            </ion-label>
+          </ion-item>
+
+        </ion-list>
+      </section>
+
+      <!-- Bouton Logout -->
+      <section class="actions">
+        <ion-button
+          expand="block"
+          shape="round"
+          size="large"
+          fill="outline"
+          class="btn-logout"
+          (click)="logout()"
+        >
+          Logout
+          <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        </ion-button>
+      </section>
+
+    } @else {
+      <p class="error-message">Unable to load profile information.</p>
+    }
+
+  </main>
+</ion-content>

@@ -18,6 +18,7 @@ import {
   IonAvatar,
   IonTitle,
   ToastController,
+  ActionSheetController,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -49,8 +50,7 @@ import {
     IonButton,
     IonIcon,
     IonInput,
-    IonInputPasswordToggle,
-    IonAvatar
+    IonInputPasswordToggle
 ],
 })
 export class RegisterPage implements OnInit {
@@ -205,6 +205,8 @@ private userService = inject(UserService);
     }
   }
 }
+
+
 
   ngOnInit() {}
 }
