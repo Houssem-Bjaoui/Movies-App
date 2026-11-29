@@ -1,6 +1,7 @@
 import type { Routes } from '@angular/router';
 import { guestGuard } from './core/guards/guest.guard';
 import { authGuard } from './core/guards/auth.guard';
+import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
   {
@@ -27,8 +28,15 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/register/register.page').then((m) => m.RegisterPage),
   },
   {
-  path: 'profile',
-  canActivate: [authGuard],
-  loadComponent: () => import('./features/profile/profile/profile.page').then((m) => m.ProfilePage),
+    path: 'profile',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/profile/profile/profile.page').then((m) => m.ProfilePage),
+  },
+  {
+  path: 'admin-dashboard',
+  canActivate: [adminGuard],
+  loadComponent: () =>
+    import('./features/admin/admin-dashboard/admin-dashboard.page')
+      .then((m) => m.AdminDashboardPage),
 },
 ];

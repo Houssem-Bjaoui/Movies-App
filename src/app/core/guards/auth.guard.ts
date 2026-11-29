@@ -2,19 +2,38 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { UserService } from '../services/user.service';
 
 export const authGuard: CanActivateFn = async () => {
   const authService = inject(AuthService);
+  const userService = inject(UserService);
   const router = inject(Router);
 
-  // on attend que firebase verifie l'état de connexion de l'utilisateur
+  // nestenew l'utilisateur connecté
   const currentUser = await authService.waitForAuthState();
 
-  // si l'utilisateur est connecté, on lui permet d'accéder à la route
-  if (currentUser) {
-    return true;
+  // kn mouch connecté nraj3ouh l welcome
+  if (!currentUser) {
+    return router.createUrlTree(['/welcome']);
   }
 
-  // kn mahouch connecté, on le redirige vers la page d'accueil
-  return router.createUrlTree(['/welcome']);
+  try {
+    // nchoufou kn user actif wala disabled
+    const isActive = await userService.isUserActive(currentUser.uid);
+
+    if (isActive) {
+      return true;
+    }
+
+    // kn diabled na3mlou logout w nraj3ouh l welcome
+    await authService.logout();
+
+    return router.createUrlTree(['/welcome']);
+
+  } catch (error) {
+    console.error('Error checking user status:', error);
+
+  // kn fama error nraj3ouh l login
+    return router.createUrlTree(['/login']);
+  }
 };

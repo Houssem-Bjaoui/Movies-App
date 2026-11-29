@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { UserService } from '../../../core/services/user.service';
 import {
   IonContent,
   IonHeader,
@@ -43,6 +44,7 @@ imports: [
 export class LoginPage implements OnInit {
 
   private authService = inject(AuthService);
+  private userService = inject(UserService);
   private router = inject(Router);
   private toastController = inject(ToastController);
 
@@ -81,10 +83,21 @@ async login(): Promise<void> {
   this.isLoading = true;
 
   try {
-    await this.authService.login(
+    const credential = await this.authService.login(
       this.email.trim(),
       this.password
     );
+
+    const profile = await this.userService.getUserProfile(credential.user.uid);
+    if (profile?.status === 'disabled') {
+      await this.authService.logout();
+      await this.showToast(
+        'Your account has been disabled by the administrator. Please contact the administrator for assistance.',
+        'danger',
+        'Account disabled'
+      );
+      return;
+    }
 
     await this.showToast(
       'Login successful!',
@@ -112,9 +125,11 @@ async login(): Promise<void> {
   
 async showToast(
   message: string,
-  color: 'success' | 'danger'
+  color: 'success' | 'danger',
+  header?: string
 ): Promise<void> {
   const toast = await this.toastController.create({
+    header,
     message,
     duration: 3000,
     position: 'bottom',

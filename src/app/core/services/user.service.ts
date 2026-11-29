@@ -1,6 +1,13 @@
 
 import { Injectable } from '@angular/core';
-import { doc, setDoc, getDoc, updateDoc} from 'firebase/firestore';
+import {
+  doc,
+  setDoc,
+  updateDoc,
+  getDocs,
+  collection,
+  getDoc
+} from 'firebase/firestore';
 
 import { db } from './firebase';
 import { UserProfile } from '../../shared/interfaces/user.interface';
@@ -12,7 +19,7 @@ export class UserService {
 
   // Houni naamlou profil lel utilisateur fi Firestore
   async createUserProfile(
-    
+
     profile: Pick<UserProfile, 'uid' | 'firstName' | 'lastName' | 'age'>
   ): Promise<void> {
 
@@ -41,14 +48,14 @@ export class UserService {
 // Houni njibou document mel collection users b uid mta3 l'utilisateur
     const userRef = doc(db, 'users', uid);
 
-// njibou les donnees mte3 l'utilisateur 
+// njibou les donnees mte3 l'utilisateur
     const userSnap = await getDoc(userRef);
 
-// houni ncheckiw ken l'utilisateur mawjoud wala le 
+// houni ncheckiw ken l'utilisateur mawjoud wala le
     if(!userSnap.exists()) {
         return null;
     }
-    
+
 // else nraj3ou les donnees mte3 l'utilisateur
     return userSnap.data() as UserProfile;
   }
@@ -71,18 +78,39 @@ export class UserService {
     });
   }
 
-// nrhbtou mel user kn actif walla desactive 
+// nrhbtou mel user kn actif walla desactive
   async isUserActive(uid: string): Promise<boolean> {
 
-// njibou profiml mte3 user 
+// njibou profiml mte3 user
     const profile = await this.getUserProfile(uid);
 
-    // ken user mawjoud w status mte3ou active nraj3ou true 
-    return profile !== null && profile.status == 'active' ; 
+    // ken user mawjoud w status mte3ou active nraj3ou true
+    return profile !== null && profile.status == 'active' ;
   }
-  
-  
+
+
+  async getAllUsers(): Promise<UserProfile[]> {
+    const userRef = collection(db, 'users');
+    const usersSnap = await getDocs(userRef);
+
+    return usersSnap.docs.map((usersDoc) => usersDoc.data() as UserProfile);
 
 }
 
- 
+
+async updateUserStatus(
+  uid: string,
+  status: 'active' | 'disabled'
+): Promise<void> {
+
+  // njibou document mte3 l'utilisateur mel collection users b uid mta3ou
+  const userRef = doc(db, 'users', uid);
+
+  // nbadlou status mte3 l'utilisateur w n7adhrou date de dernière modification
+  await updateDoc(userRef, {
+    status: status,
+    updatedAt: new Date(),
+  });
+}
+
+}

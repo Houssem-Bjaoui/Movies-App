@@ -12,9 +12,9 @@ export const adminGuard: CanActivateFn = async () => {
   // attendre que firebase verifie l'état de connexion de l'utilisateur
   const currentUser = await authService.waitForAuthState();
 
-  // si l'utilisateur n'est pas connecté, on le redirige vers la page d'accueil 
+  // si l'utilisateur n'est pas connecté, on le redirige vers welcome
   if (!currentUser) {
-    return router.createUrlTree(['/home']);
+    return router.createUrlTree(['/welcome']);
   }
 
   try {
