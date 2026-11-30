@@ -29,6 +29,7 @@ import {
 
 import { UserService } from '../../../core/services/user.service';
 import { UserProfile } from '../../../shared/interfaces/user.interface';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -49,8 +50,9 @@ import { UserProfile } from '../../../shared/interfaces/user.interface';
     IonList,
     IonItem,
     IonLabel,
+    RouterLink,
     IonBadge
-  ],
+],
 })
 export class AdminDashboardPage implements OnInit {
 

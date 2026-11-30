@@ -1,0 +1,71 @@
+
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/admin-dashboard"
+        text=""
+        aria-label="Go back to dashboard"
+      ></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Add Movies</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="add-movies">
+
+    <section class="hero">
+      <h1>Add Movies</h1>
+      <p>Search for movies and add them to the initial database.</p>
+    </section>
+
+    <section class="search-section">
+      <ion-searchbar
+        [(ngModel)]="searchQuery"
+        placeholder="Search movies..."
+        searchIcon="search-outline"
+        animated="true"
+        debounce="500"
+      ></ion-searchbar>
+    </section>
+
+    <section class="movies-results">
+
+  @if (movies.length > 0) {
+    @for (movie of movies; track movie.id) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>{{ movie.title }}</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          {{ movie.overview }}
+        </ion-card-content>
+
+        <ion-button
+  expand="block"
+  (click)="selectMovie(movie)"
+>
+  Select Movie
+</ion-button>
+
+
+@if (selectedMovie?.id === movie.id) {
+  <ion-card-content>
+    <p>Selected Movie</p>
+  </ion-card-content>
+}
+
+
+      </ion-card>
+    }
+  } @else {
+    <p>No movies found.</p>
+  }
+
+</section>
+
+  </main>
+</ion-content>

@@ -33,10 +33,24 @@ export const routes: Routes = [
     loadComponent: () => import('./features/profile/profile/profile.page').then((m) => m.ProfilePage),
   },
   {
-  path: 'admin-dashboard',
+    path: 'admin-dashboard',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./features/admin/admin-dashboard/admin-dashboard.page').then((m) => m.AdminDashboardPage),
+  },
+
+  {
+    path: 'admin-add-movies',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./features/admin/add-movies/add-movies.page').then((m) => m.AddMoviesPage),
+  },
+
+  {
+  path: 'admin-add-movies',
   canActivate: [adminGuard],
   loadComponent: () =>
-    import('./features/admin/admin-dashboard/admin-dashboard.page')
-      .then((m) => m.AdminDashboardPage),
+    import('./features/admin/add-movies/add-movies.page')
+      .then((m) => m.AddMoviesPage),
 },
+
 ];
