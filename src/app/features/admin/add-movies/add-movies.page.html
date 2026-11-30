@@ -22,13 +22,14 @@
     </section>
 
     <section class="search-section">
-      <ion-searchbar
-        [(ngModel)]="searchQuery"
-        placeholder="Search movies..."
-        searchIcon="search-outline"
-        animated="true"
-        debounce="500"
-      ></ion-searchbar>
+   <ion-searchbar
+  [(ngModel)]="searchQuery"
+  (ionInput)="searchMovies()"
+  placeholder="Search movies..."
+
+  animated="true"
+  debounce="500"
+></ion-searchbar>
     </section>
 
     <section class="movies-results">
@@ -60,6 +61,13 @@
 
 
       </ion-card>
+      @if (movie.poster_path) {
+<ion-img
+  class="movie-poster"
+  [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+  [alt]="movie.title"
+></ion-img>
+}
     }
   } @else {
     <p>No movies found.</p>

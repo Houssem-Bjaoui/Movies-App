@@ -2,7 +2,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton, IonSearchbar, IonCardContent, IonCardTitle, IonCard, IonCardHeader, IonButton } from '@ionic/angular';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton, IonSearchbar, IonCardContent, IonCardTitle, IonCard, IonCardHeader, IonButton , IonImg } from '@ionic/angular';
+import { TmdbService } from '../../../core/services/tmdb.service';
 
 @Component({
   selector: 'app-add-movies',
@@ -22,7 +23,8 @@ import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton,
     IonCardTitle,
     IonCard,
     IonCardHeader,
-    IonButton
+    IonButton , 
+    IonImg
 ],
 })
 export class AddMoviesPage {
@@ -30,18 +32,24 @@ export class AddMoviesPage {
   movies: any[] = [];
   selectedMovie: any = null;
 
-  searchMovies(): void {
+ 
+  async searchMovies(): Promise<void> {
 
-    // ne5dhou l query w na3mlou trim bch na7iw l'espace mn l'awel w l'akher
   const query = this.searchQuery.trim();
 
-
-  // kn query vide, ma na3mlou 7atta chay
   if (!query) {
+    this.movies = [];
     return;
   }
 
-  console.log('Searching for movie:', query);
+  try {
+    this.movies = await this.tmdbService.searchMovies(query);
+
+    console.log('Résultats TMDB :', this.movies);
+
+  } catch (error) {
+    console.error('Erreur lors de la recherche:', error);
+  }
 }
 
 
@@ -49,7 +57,7 @@ selectMovie(movie: any): void {
   this.selectedMovie = movie;
 }
 
-  constructor() {}
+  constructor(private tmdbService: TmdbService) {}
 
   ngOnInit() {}
 }

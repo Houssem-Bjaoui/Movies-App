@@ -1,0 +1,6 @@
+.movie-poster {
+  width: 140px;
+  height: 200px;
+  margin: 10px auto;
+  object-fit: cover;
+}
