@@ -46,11 +46,9 @@ export const routes: Routes = [
   },
 
   {
-  path: 'admin-add-movies',
-  canActivate: [adminGuard],
-  loadComponent: () =>
-    import('./features/admin/add-movies/add-movies.page')
-      .then((m) => m.AddMoviesPage),
-},
-
+    path: 'movie/:id',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/movies/movie-details/movie-details.page').then((m) => m.MovieDetailsPage),
+  },
+ 
 ];

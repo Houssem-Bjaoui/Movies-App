@@ -1,0 +1,98 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="details-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" aria-label="Back to home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Movie Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="details-content">
+  <main class="details">
+
+    @if (loading) {
+      <div class="state">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Loading...</p>
+      </div>
+    } @else if (errorMessage) {
+      <div class="state">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <p>{{ errorMessage }}</p>
+        <ion-button (click)="loadMovie()">Retry</ion-button>
+      </div>
+    } @else if (movie) {
+
+      <!-- Poster -->
+      <div class="poster-container">
+        @if (movie.poster_path) {
+          <img
+            class="poster"
+            [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+            [alt]="movie.title"
+          />
+        } @else {
+          <div class="no-poster">
+            <ion-icon name="film-outline"></ion-icon>
+          </div>
+        }
+      </div>
+
+      <!-- Titre et infos -->
+      <h1 class="title">{{ movie.title }}</h1>
+
+      @if (movie.tagline) {
+        <p class="tagline">{{ movie.tagline }}</p>
+      }
+
+      <p class="meta">
+        ⭐ {{ movie.vote_average | number:'1.1-1' }}/10
+        @if (movie.release_date) {
+          · {{ movie.release_date | date:'yyyy' }}
+        }
+        @if (movie.runtime) {
+          · {{ movie.runtime }} min
+        }
+      </p>
+
+      <!-- Genres -->
+      <div class="genres">
+        @for (genre of movie.genres; track genre.id) {
+          <ion-chip class="genre-chip">{{ genre.name }}</ion-chip>
+        }
+      </div>
+
+      <!-- Résumé -->
+      <h2 class="section-title">Overview</h2>
+      <p class="overview">{{ movie.overview || 'No description available.' }}</p>
+
+      <!-- Acteurs -->
+      <h2 class="section-title">Cast</h2>
+      @if (cast.length > 0) {
+        <div class="cast-list">
+          @for (actor of cast; track actor.id) {
+            <div class="actor">
+              @if (actor.profile_path) {
+                <img
+                  class="actor-photo"
+                  [src]="'https://image.tmdb.org/t/p/w185' + actor.profile_path"
+                  [alt]="actor.name"
+                />
+              } @else {
+                <div class="actor-photo actor-placeholder">
+                  <ion-icon name="person-outline"></ion-icon>
+                </div>
+              }
+              <p class="actor-name">{{ actor.name }}</p>
+              <p class="actor-role">{{ actor.character }}</p>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="overview">No cast information.</p>
+      }
+
+    }
+
+  </main>
+</ion-content>

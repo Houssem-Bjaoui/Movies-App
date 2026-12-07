@@ -2,7 +2,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
+import { addIcons } from 'ionicons';
+import { filmOutline, alertCircleOutline } from 'ionicons/icons';
 import {
   IonContent,
   IonHeader,
@@ -61,7 +62,7 @@ export class AddMoviesPage implements OnInit {
     private tmdbService: TmdbService,
     private moviesService: MoviesService,
     private toastController: ToastController
-  ) {}
+  ) { addIcons({ filmOutline, alertCircleOutline });}
 
   // Charger les films Firebase à l'ouverture de la page
   async ngOnInit(): Promise<void> {

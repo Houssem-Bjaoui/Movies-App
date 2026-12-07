@@ -1,7 +1,7 @@
 
 import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
-
+import { CastMember, MovieDetails } from '../../shared/interfaces/movie';
 @Injectable({
   providedIn: 'root'
 })
@@ -39,7 +39,7 @@ export class TmdbService {
   }
 
   // Détails d'un film
-  async getMovieDetails(movieId: number): Promise<any> {
+  async getMovieDetails(movieId: number): Promise<MovieDetails> {
     const url = `${this.baseUrl}/movie/${movieId}?api_key=${this.apiKey}&language=fr-FR`;
 
     const response = await fetch(url);
@@ -52,7 +52,7 @@ export class TmdbService {
   }
 
   // Acteurs d'un film
-  async getMovieCredits(movieId: number): Promise<any> {
+  async getMovieCredits(movieId: number): Promise<{ cast: CastMember[] }> {
     const url = `${this.baseUrl}/movie/${movieId}/credits?api_key=${this.apiKey}&language=fr-FR`;
 
     const response = await fetch(url);

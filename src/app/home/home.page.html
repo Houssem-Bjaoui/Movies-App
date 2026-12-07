@@ -1,112 +1,89 @@
-
-<ion-header>
-  <ion-toolbar>
+<ion-header class="ion-no-border">
+  <ion-toolbar class="home-toolbar">
     <ion-title>Movies App</ion-title>
+
+    <ion-buttons slot="end">
+      @if (isAdmin) {
+        <ion-button routerLink="/admin-dashboard" aria-label="Admin dashboard">
+          <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
+        </ion-button>
+      }
+      <ion-button routerLink="/profile" aria-label="My profile">
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="home-content">
+  <main class="home">
 
-  <div class="home-container">
-
-    <!-- Welcome -->
-    <section class="welcome">
-      <h1>Discover Movies</h1>
-      <p>Explore your favorite movies.</p>
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="title">Discover Movies</h1>
+      <p class="subtitle">Explore the movies added by our team.</p>
     </section>
 
-    <!-- Section title -->
+    <!-- Titre de section -->
     <div class="section-title">
       <h2>Our Movies</h2>
       <span>{{ movies.length }} movies</span>
     </div>
 
-    <!-- Loading -->
     @if (loading) {
-      <div class="loading">
+      <div class="state">
         <ion-spinner name="crescent"></ion-spinner>
         <p>Loading movies...</p>
       </div>
-    }
-
-    <!-- Error -->
-    @else if (errorMessage) {
-      <div class="empty">
+    } @else if (errorMessage) {
+      <div class="state">
         <ion-icon name="alert-circle-outline"></ion-icon>
         <p>{{ errorMessage }}</p>
-
-        <ion-button (click)="loadMovies()">
-          Retry
-        </ion-button>
+        <ion-button (click)="loadMovies()">Retry</ion-button>
       </div>
-    }
-
-    <!-- Movies -->
-    @else if (movies.length > 0) {
-
+    } @else if (movies.length > 0) {
       <div class="movies-grid">
-
         @for (movie of movies; track movie.id) {
+          <ion-card class="movie-card" button [routerLink]="['/movie', movie.id]">
 
-          <ion-card class="movie-card">
+            <div class="poster-container">
+              @if (movie.poster_path) {
+                <img
+                  class="movie-poster"
+                  [src]="'https://image.tmdb.org/t/p/w342' + movie.poster_path"
+                  [alt]="movie.title"
+                  loading="lazy"
+                />
+              } @else {
+                <div class="no-poster">
+                  <ion-icon name="film-outline"></ion-icon>
+                </div>
+              }
+            </div>
 
-            <!-- Poster -->
-            @if (movie.poster_path) {
-              <img
-                [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
-                [alt]="movie.title"
-                class="movie-poster"
-                loading="lazy"
-              />
-            } @else {
-              <div class="no-poster">
-                <ion-icon name="film-outline"></ion-icon>
-                <span>No poster</span>
-              </div>
-            }
-
-            <!-- Information -->
             <ion-card-header>
-              <ion-card-title>
-                {{ movie.title }}
-              </ion-card-title>
+              <ion-card-title>{{ movie.title }}</ion-card-title>
             </ion-card-header>
 
             <ion-card-content>
-
-              <div class="movie-info">
-                <span>
-                  ⭐ {{ movie.vote_average | number:'1.1-1' }}/10
-                </span>
-
-                <span>
-                  {{ movie.release_date || 'Unknown date' }}
-                </span>
-              </div>
-
-              <p class="overview">
-                {{ movie.overview || 'No description available.' }}
+              <p class="movie-meta">
+                ⭐ {{ movie.vote_average | number:'1.1-1' }}/10
               </p>
-
+              <p class="movie-meta">
+                {{ movie.release_date ? (movie.release_date | date:'yyyy') : 'Unknown year' }}
+              </p>
             </ion-card-content>
 
           </ion-card>
-
         }
-
       </div>
-
-    }
-
-    <!-- Empty -->
-    @else {
-      <div class="empty">
+    } @else {
+      <div class="state">
         <ion-icon name="film-outline"></ion-icon>
         <h3>No movies available</h3>
         <p>The administrator has not added any movies yet.</p>
       </div>
     }
 
-  </div>
-
+  </main>
 </ion-content>
