@@ -13,7 +13,8 @@ import {
   IonCardContent,
   IonSpinner,
   IonIcon,
-  IonButton
+  IonButton, 
+  IonSearchbar
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -32,7 +33,7 @@ import { Movie } from '../shared/interfaces/movie';
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
-  styleUrls: ['home.page.scss'],
+  styleUrls: ['home.page.css'],
   imports: [
     CommonModule,
     RouterLink,
@@ -48,6 +49,7 @@ import { Movie } from '../shared/interfaces/movie';
     IonSpinner,
     IonIcon,
     IonButton,
+    IonSearchbar
     
   ],
 })
@@ -56,6 +58,7 @@ export class HomePage {
   loading = true;
   errorMessage = '';
   isAdmin = false;
+  searchText = '';
 private cdr = inject(ChangeDetectorRef);
   constructor(
     private moviesService: MoviesService,
@@ -74,6 +77,25 @@ private cdr = inject(ChangeDetectorRef);
     ionViewWillEnter(): void {
     void this.checkAdmin();
     void this.loadMovies();
+  }
+
+    // Liste des films filtrée selon le texte tapé dans la barre de recherche
+  get filteredMovies(): Movie[] {
+    const text = this.searchText.trim().toLowerCase();
+
+    if (!text) {
+      return this.movies;
+    }
+
+    return this.movies.filter(movie =>
+      movie.title.toLowerCase().includes(text)
+    );
+  }
+
+  // Appelée à chaque fois que l'utilisateur tape une lettre
+  handleSearch(event: Event): void {
+    const value = (event as CustomEvent).detail.value;
+    this.searchText = value ?? '';
   }
 
   // On regarde si l'utilisateur est admin pour afficher le bouton dashboard

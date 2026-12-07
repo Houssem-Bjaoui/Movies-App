@@ -136,3 +136,18 @@
   .home { max-width: 900px; margin: 0 auto; }
   .movies-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Barre de recherche */
+.search-section {
+  margin-bottom: 8px;
+
+  ion-searchbar {
+    --background: rgba(255,255,255,.07);
+    --color: var(--mv-text);
+    --placeholder-color: var(--mv-text-muted);
+    --icon-color: var(--mv-text-muted);
+    --border-radius: 16px;
+    --box-shadow: none;
+    padding: 0;
+  }
+}

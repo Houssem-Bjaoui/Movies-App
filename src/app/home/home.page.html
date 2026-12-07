@@ -21,6 +21,16 @@
 <ion-content [fullscreen]="true" class="home-content">
   <main class="home">
 
+
+    <!-- Recherche -->
+    <section class="search-section">
+      <ion-searchbar
+        placeholder="Search movies..."
+        [debounce]="300"
+        (ionInput)="handleSearch($event)"
+      ></ion-searchbar>
+    </section>
+
     <!-- Hero -->
     <section class="hero">
       <h1 class="title">Discover Movies</h1>
@@ -30,7 +40,7 @@
     <!-- Titre de section -->
     <div class="section-title">
       <h2>Our Movies</h2>
-      <span>{{ movies.length }} movies</span>
+      <span>{{ filteredMovies.length }} movies</span>
     </div>
 
     @if (loading) {
@@ -46,7 +56,7 @@
       </div>
     } @else if (movies.length > 0) {
       <div class="movies-grid">
-        @for (movie of movies; track movie.id) {
+          @for (movie of filteredMovies; track movie.id) {
           <ion-card class="movie-card" button [routerLink]="['/movie', movie.id]">
 
             <div class="poster-container">
@@ -80,6 +90,12 @@
           </ion-card>
         }
       </div>
+     @if (filteredMovies.length === 0) {
+        <div class="state">
+          <ion-icon name="film-outline"></ion-icon>
+          <p>No movie matches your search.</p>
+        </div>
+      }
     } @else {
       <div class="state">
         <ion-icon name="film-outline"></ion-icon>
