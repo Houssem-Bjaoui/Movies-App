@@ -5,13 +5,16 @@
     <ion-buttons slot="end">
       @if (isAdmin) {
         <ion-button routerLink="/admin-dashboard" aria-label="Admin dashboard">
-          <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
+           <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
         </ion-button>
       }
-      <ion-button routerLink="/profile" aria-label="My profile">
-        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
+        <ion-button routerLink="/favorites" aria-label="My favorites">
+           <ion-icon slot="icon-only" name="heart-outline"></ion-icon>
+        </ion-button>
+        <ion-button routerLink="/profile" aria-label="My profile">
+          <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+       </ion-button>
+       </ion-buttons>
   </ion-toolbar>
 </ion-header>
 

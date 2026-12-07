@@ -20,7 +20,8 @@ import {
   filmOutline,
   alertCircleOutline,
   personCircleOutline,
-  shieldCheckmarkOutline
+  shieldCheckmarkOutline,
+  heartOutline
 } from 'ionicons/icons';
 
 import { MoviesService } from '../core/services/movies.service';
@@ -46,7 +47,8 @@ import { Movie } from '../shared/interfaces/movie';
     IonCardContent,
     IonSpinner,
     IonIcon,
-    IonButton
+    IonButton,
+    
   ],
 })
 export class HomePage {
@@ -64,7 +66,8 @@ private cdr = inject(ChangeDetectorRef);
       filmOutline,
       alertCircleOutline,
       personCircleOutline,
-      shieldCheckmarkOutline
+      shieldCheckmarkOutline,
+       heartOutline
     });
   }
 
