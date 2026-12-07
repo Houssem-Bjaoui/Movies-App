@@ -1,0 +1,77 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="matches-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" aria-label="Back to home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Matches</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="matches-content">
+  <main class="matches">
+
+    <section class="hero">
+      <h1 class="title">Compatible users</h1>
+      <p class="subtitle">People who like the same movies as you (75% or more).</p>
+    </section>
+
+    @if (loading) {
+      <div class="state">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Looking for matches...</p>
+      </div>
+    } @else if (errorMessage) {
+      <div class="state">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <p>{{ errorMessage }}</p>
+        <ion-button (click)="loadMatches()">Retry</ion-button>
+      </div>
+    } @else if (matches.length > 0) {
+
+      @for (match of matches; track match.user.uid) {
+        <ion-card class="match-card">
+          <ion-card-content>
+
+            <!-- Nom et score -->
+            <div class="match-header">
+              <div class="initials">{{ getInitials(match.user) }}</div>
+
+              <div class="match-info">
+                <p class="match-name">{{ match.user.firstName }} {{ match.user.lastName }}</p>
+                <p class="match-age">{{ match.user.age }} years old</p>
+              </div>
+
+              <div class="match-score">{{ match.score }}%</div>
+            </div>
+
+            <ion-progress-bar [value]="match.score / 100" class="score-bar"></ion-progress-bar>
+
+            <!-- Détail par critère -->
+            <ul class="details">
+              <li><span>Movies</span><strong>{{ match.moviesScore }}%</strong></li>
+              <li><span>Genres</span><strong>{{ match.genresScore }}%</strong></li>
+              <li><span>Actors</span><strong>{{ match.actorsScore }}%</strong></li>
+              <li><span>Years</span><strong>{{ match.yearsScore }}%</strong></li>
+            </ul>
+
+            <!-- Films en commun -->
+            @if (match.commonMovies.length > 0) {
+              <p class="common-title">Movies in common</p>
+              <p class="common-movies">{{ match.commonMovies.join(', ') }}</p>
+            }
+
+          </ion-card-content>
+        </ion-card>
+      }
+
+        } @else {
+      <div class="state">
+        <ion-icon name="people-outline"></ion-icon>
+        <h3>No compatible users yet</h3>
+        <p>Add at least 3 favorites, or come back when more users have joined.</p>
+        <ion-button routerLink="/home">Browse movies</ion-button>
+      </div>
+    }
+
+  </main>
+</ion-content>

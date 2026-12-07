@@ -15,6 +15,7 @@ import {
   IonIcon,
   IonButton, 
   IonSearchbar
+  
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -22,7 +23,8 @@ import {
   alertCircleOutline,
   personCircleOutline,
   shieldCheckmarkOutline,
-  heartOutline
+  heartOutline,
+  peopleOutline
 } from 'ionicons/icons';
 
 import { MoviesService } from '../core/services/movies.service';
@@ -70,7 +72,8 @@ private cdr = inject(ChangeDetectorRef);
       alertCircleOutline,
       personCircleOutline,
       shieldCheckmarkOutline,
-       heartOutline
+     heartOutline, 
+     peopleOutline
     });
   }
 

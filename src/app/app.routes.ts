@@ -57,7 +57,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/movies/favorites/favorites.page').then((m) => m.FavoritesPage),
   },
   {
-    path: 'favorites',
-    loadComponent: () => import('./features/movies/favorites/favorites.page').then((m) => m.FavoritesPage),
+    path: 'matches',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/movies/matches/matches.page').then((m) => m.MatchesPage),
+  },
+  {
+    path: 'matches',
+    loadComponent: () => import('./features/movies/matches/matches.page').then((m) => m.MatchesPage),
   },
 ];
