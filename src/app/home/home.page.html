@@ -1,21 +1,112 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title> Blank </ion-title>
+    <ion-title>Movies App</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
+  <div class="home-container">
+
+    <!-- Welcome -->
+    <section class="welcome">
+      <h1>Discover Movies</h1>
+      <p>Explore your favorite movies.</p>
+    </section>
+
+    <!-- Section title -->
+    <div class="section-title">
+      <h2>Our Movies</h2>
+      <span>{{ movies.length }} movies</span>
+    </div>
+
+    <!-- Loading -->
+    @if (loading) {
+      <div class="loading">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Loading movies...</p>
+      </div>
+    }
+
+    <!-- Error -->
+    @else if (errorMessage) {
+      <div class="empty">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <p>{{ errorMessage }}</p>
+
+        <ion-button (click)="loadMovies()">
+          Retry
+        </ion-button>
+      </div>
+    }
+
+    <!-- Movies -->
+    @else if (movies.length > 0) {
+
+      <div class="movies-grid">
+
+        @for (movie of movies; track movie.id) {
+
+          <ion-card class="movie-card">
+
+            <!-- Poster -->
+            @if (movie.poster_path) {
+              <img
+                [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+                [alt]="movie.title"
+                class="movie-poster"
+                loading="lazy"
+              />
+            } @else {
+              <div class="no-poster">
+                <ion-icon name="film-outline"></ion-icon>
+                <span>No poster</span>
+              </div>
+            }
+
+            <!-- Information -->
+            <ion-card-header>
+              <ion-card-title>
+                {{ movie.title }}
+              </ion-card-title>
+            </ion-card-header>
+
+            <ion-card-content>
+
+              <div class="movie-info">
+                <span>
+                  ⭐ {{ movie.vote_average | number:'1.1-1' }}/10
+                </span>
+
+                <span>
+                  {{ movie.release_date || 'Unknown date' }}
+                </span>
+              </div>
+
+              <p class="overview">
+                {{ movie.overview || 'No description available.' }}
+              </p>
+
+            </ion-card-content>
+
+          </ion-card>
+
+        }
+
+      </div>
+
+    }
+
+    <!-- Empty -->
+    @else {
+      <div class="empty">
+        <ion-icon name="film-outline"></ion-icon>
+        <h3>No movies available</h3>
+        <p>The administrator has not added any movies yet.</p>
+      </div>
+    }
+
   </div>
+
 </ion-content>
