@@ -3,7 +3,21 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/home" text="" aria-label="Back to home"></ion-back-button>
     </ion-buttons>
+
     <ion-title>Movie Details</ion-title>
+
+    <ion-buttons slot="end">
+      @if (movie) {
+        <ion-button
+          class="heart-btn"
+          (click)="toggleFavorite()"
+          [disabled]="savingFavorite"
+          aria-label="Add or remove from favorites"
+        >
+          <ion-icon slot="icon-only" [name]="isFavorite ? 'heart' : 'heart-outline'"></ion-icon>
+        </ion-button>
+      }
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 

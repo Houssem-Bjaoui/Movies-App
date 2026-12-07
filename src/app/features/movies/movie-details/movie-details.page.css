@@ -158,3 +158,10 @@
 @media (min-width: 768px) {
   .details { max-width: 640px; margin: 0 auto; }
 }
+
+.heart-btn {
+  --color: var(--mv-accent);
+  --padding-start: 8px;
+  --padding-end: 8px;
+  font-size: 1.4rem;
+}
