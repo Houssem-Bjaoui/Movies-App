@@ -42,25 +42,20 @@
   color: var(--mv-text-muted);
 }
 
-.refresh-btn {
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  --padding-start: 0;
-  --padding-end: 0;
+.admin-actions {
+  margin-bottom: 16px;
+}
+
+.admin-actions ion-button {
   --background: linear-gradient(135deg, var(--mv-accent), #ff6a3d);
   --color: #fff;
-  --border-radius: 50%;
-  --box-shadow: 0 6px 18px rgba(255,61,90,.4);
-}
-
-.spin {
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
+  --border-radius: 999px;
+  --box-shadow: 0 8px 24px rgba(255, 61, 90, 0.4);
+  min-height: 52px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: none;
 }
 
 /* Cartes statistiques */

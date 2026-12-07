@@ -53,7 +53,6 @@ closeOutline,
     IonList,
     IonItem,
     IonLabel,
-    IonInput,
     FormsModule
 ],
 })

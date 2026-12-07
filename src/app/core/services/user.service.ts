@@ -60,25 +60,8 @@ export class UserService {
     return userSnap.data() as UserProfile;
   }
 
-  async updateUserProfile(
-    uid: string,
-
-    // partial: les champs ywaliw facultatif
-    // pick : na5tarou les champs elli bech na3mllhom update
-    updates: Partial<Pick<UserProfile, 'firstName' | 'lastName' | 'age' | 'favoriteGenres'>>
-  ): Promise<void> {
-    const userRef = doc(db, 'users' , uid);
-
-    // Houni update les donnees mte3 l'utilisateur fi Firestore
-    await updateDoc(userRef, {
-        ...updates,
-
-        // enregiste la date de dernière modification
-        updatedAt: new Date(),
-    });
-  }
-
-// nrhbtou mel user kn actif walla desactive
+  
+// nthbtou mel user kn actif walla desactive
   async isUserActive(uid: string): Promise<boolean> {
 
 // njibou profiml mte3 user

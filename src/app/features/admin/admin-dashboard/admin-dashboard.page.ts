@@ -24,7 +24,7 @@ import {
   personOutline,
   checkmarkCircleOutline,
   closeCircleOutline,
-  refreshOutline
+  addCircleOutline
 } from 'ionicons/icons';
 
 import { UserService } from '../../../core/services/user.service';
@@ -78,7 +78,7 @@ export class AdminDashboardPage implements OnInit {
       personOutline,
       checkmarkCircleOutline,
       closeCircleOutline,
-      refreshOutline
+      addCircleOutline
     });
   }
 
@@ -123,12 +123,6 @@ export class AdminDashboardPage implements OnInit {
       this.isLoading = false;
       this.changeDetector.markForCheck();
     }
-  }
-
-  // N3awdou njibou les users ki l'admin yenzel refresh.
-  async refreshUsers(): Promise<void> {
-    // Nestaamlou nafs el méthode bech n7adthou liste w statistiques ma3 ba3dhhom.
-    await this.loadUsers();
   }
 
   // Nbadlou status mta3 user w n7addthou el liste ba3d.

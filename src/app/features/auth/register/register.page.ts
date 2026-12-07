@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { deleteUser } from 'firebase/auth';
 import { AuthService } from '../../../core/services/auth.service';
 import { UserService } from '../../../core/services/user.service';
 
@@ -15,10 +16,7 @@ import {
   IonIcon,
   IonInput,
   IonInputPasswordToggle,
-  IonAvatar,
-  IonTitle,
   ToastController,
-  ActionSheetController,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -54,11 +52,11 @@ import {
 ],
 })
 export class RegisterPage implements OnInit {
+
 private router = inject(Router);
 private toastController = inject(ToastController);
 private authService = inject(AuthService);
 private userService = inject(UserService);
-
 
 
   firstName ='';
@@ -163,7 +161,7 @@ private userService = inject(UserService);
     } catch {
       // si la creation du profil echoue, on supprime le compte firebase
       try {
-        await this.authService.deleteAccount(credential.user);
+        await deleteUser(credential.user);
 
         await this.showToast(
           'Profile creation failed. Your account has been removed. Please try again.',

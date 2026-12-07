@@ -6,7 +6,7 @@ import {
   Filesystem,
 } from '@capacitor/filesystem';
 import { Preferences } from '@capacitor/preferences';
-import { Capacitor } from '@capacitor/core';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -14,56 +14,41 @@ import { Capacitor } from '@capacitor/core';
 export class PhotoService {
   private readonly photoDirectory = 'profile-photos';
 
-  // Houni na9raw taswira mel téléphone wala navigateur.
-  private async readPhotoAsBase64(photo: {
-    uri?: string;
-    webPath?: string;
-  }): Promise<string> {
-    // Kenna 3al téléphone.
-    if (photo.uri) {
-      const imageData = await Filesystem.readFile({
-        path: photo.uri,
-      });
-
-      if (typeof imageData.data !== 'string') {
-        throw new Error('Impossible de lire les données de la photo.');
-      }
-
-      return imageData.data;
-    }
-
-    // Kenna 3al navigateur.
-    if (photo.webPath) {
-      const response = await fetch(photo.webPath);
-
-      if (!response.ok) {
-        throw new Error('Impossible de récupérer la photo du navigateur.');
-      }
-
-      const blob = await response.blob();
-
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-
-        reader.onload = () => {
-          if (typeof reader.result !== 'string') {
-            reject(new Error('Impossible de convertir la photo.'));
-            return;
-          }
-
-          resolve(reader.result.split(',')[1]);
-        };
-
-        reader.onerror = () => {
-          reject(new Error('Erreur pendant la lecture de la photo.'));
-        };
-
-        reader.readAsDataURL(blob);
-      });
-    }
-
+ // Houni na9raw taswira mel navigateur.
+private async readPhotoAsBase64(photo: {
+  webPath?: string;
+}): Promise<string> {
+  if (!photo.webPath) {
     throw new Error('Aucun chemin de photo disponible.');
   }
+
+  const response = await fetch(photo.webPath);
+
+  if (!response.ok) {
+    throw new Error('Impossible de récupérer la photo du navigateur.');
+  }
+
+  const blob = await response.blob();
+
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      if (typeof reader.result !== 'string') {
+        reject(new Error('Impossible de convertir la photo.'));
+        return;
+      }
+
+      resolve(reader.result.split(',')[1]);
+    };
+
+    reader.onerror = () => {
+      reject(new Error('Erreur pendant la lecture de la photo.'));
+    };
+
+    reader.readAsDataURL(blob);
+  });
+}
 
   // Houni nsajlou taswira fel stockage local.
   private async savePhoto(
@@ -176,27 +161,5 @@ export class PhotoService {
     }
   }
 
-  // Houni nfaskhou taswira mel stockage local.
-  async deleteProfilePhoto(uid: string): Promise<void> {
-    const preferenceKey = `profile_photo_${uid}`;
 
-    const savedPhoto = await Preferences.get({
-      key: preferenceKey,
-    });
-
-    if (savedPhoto.value) {
-      try {
-        await Filesystem.deleteFile({
-          path: savedPhoto.value,
-          directory: Directory.Data,
-        });
-      } catch {
-        // Ken taswira ma3adech mawjoud, nkamlou.
-      }
-    }
-
-    await Preferences.remove({
-      key: preferenceKey,
-    });
-  }
 }
